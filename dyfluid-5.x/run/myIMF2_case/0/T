@@ -1,0 +1,38 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| OpenFOAM T                                                   |
+\*---------------------------------------------------------------------------*/
+
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      T;
+}
+dimensions      [0 0 0 1 0 0 0];
+internalField   uniform 300;
+
+boundaryField
+{
+    heatedWall  { type fixedValue; value uniform 823; }   // 加热壁 823 K
+    topWall     { type zeroGradient; }
+    
+    bottomWall  { type inletOutlet; inletValue uniform 300; value uniform 300; }
+
+    // 薄膜入口 ~623 K（论文工况描述）
+    meltInlet   { type fixedValue; value uniform 623; }
+
+    // 顶部开口无回流
+    gasOutlet
+    {
+        type        inletOutlet;
+        inletValue  uniform 300;     // 回流就给环境温度
+        value       uniform 300;     // 初值/占位
+    }
+    
+}
+
+
+

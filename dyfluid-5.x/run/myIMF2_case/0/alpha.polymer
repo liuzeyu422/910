@@ -1,0 +1,70 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  5                                     |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+/*--------------------------------*- C++ -*----------------------------------*\
+| alpha of polymer (liquid)                                                  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      alpha.polymer;
+}
+dimensions      [0 0 0 0 0 0 0];
+internalField   uniform 0;
+
+boundaryField
+{
+    heatedWall
+    {
+        // 液体亲壁：接触角取小一些（单位：度）
+        type    constantAlphaContactAngle;
+        theta0  10;              // 注意：不要写 uniform 10
+        limit   gradient;
+        value   uniform 0;       // 补充值
+    }
+    
+    topWall
+    {
+        // 液体亲壁：接触角取小一些（单位：度）
+        type    constantAlphaContactAngle;
+        theta0  10;              // 注意：不要写 uniform 10
+        limit   gradient;
+        value   uniform 0;       // 补充值
+    }
+
+    bottomWall
+    {
+        type        inletOutlet;
+        inletValue  uniform 0;
+        value       uniform 0;
+    }
+
+    meltInlet
+    {
+        // 入口以液体为主
+        type        inletOutlet;
+        inletValue  uniform 1;
+        value       uniform 1;
+    }
+
+    gasOutlet
+    {
+        type        inletOutlet;
+        inletValue  uniform 0;    // 回流不带液体
+        value       uniform 0;
+    }
+    
+}
+
+
+
+// ************************************************************************* //
+

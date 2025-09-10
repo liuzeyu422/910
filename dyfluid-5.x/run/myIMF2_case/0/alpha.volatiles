@@ -1,0 +1,59 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  5.x                                   |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      alpha.volatiles;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    heatedWall
+    {
+        type            constantAlphaContactAngle;
+        theta0          170;
+        limit           gradient;
+        value           uniform 0;
+    }
+    topWall
+    {
+        type            constantAlphaContactAngle;
+        theta0          170;
+        limit           gradient;
+        value           uniform 0;
+    }
+    meltInlet
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+    gasOutlet
+    {
+        type        inletOutlet;
+        inletValue  uniform 0;    // 回流不带挥发分
+        value       uniform 0;
+    }
+    bottomWall
+    {
+        type        inletOutlet;
+        inletValue  uniform 0;    // 回流不带挥发分
+        value       uniform 0;
+    }
+
+}
+
+
+// ************************************************************************* //

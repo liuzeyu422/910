@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  5                                     |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+/*--------------------------------*- C++ -*----------------------------------*\
+| p_rgh                                                                     |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p_rgh;
+}
+dimensions      [1 -1 -2 0 0 0 0];
+internalField   uniform 0;
+
+boundaryField
+{
+    // 固体壁：与速度边界一致的“通量相容压力”
+    heatedWall  { type fixedFluxPressure; value uniform 0; }
+    topWall     { type fixedFluxPressure; value uniform 0; }
+    bottomWall  { type prghTotalPressure; p0 uniform 0; value uniform 0; }
+    meltInlet   { type fixedFluxPressure; value uniform 0; }
+
+    // 顶部开口：给定总压（p_rgh 版本），把参考压钉在 0
+    gasOutlet
+    {
+        type        prghTotalPressure;
+        p0          uniform 0;     // 0 表示对外界表压
+        value       uniform 0;
+    }
+    
+}
+
+
+// ************************************************************************* //

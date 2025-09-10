@@ -1,0 +1,68 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  5                                     |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+/*--------------------------------*- C++ -*----------------------------------*\
+| alpha.nitrogen                                                            |
+\*---------------------------------------------------------------------------*/
+
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      alpha.nitrogen;
+}
+dimensions      [0 0 0 0 0 0 0];
+internalField   uniform 1;      // 初始全气，后续可用 setFields 刷薄膜
+
+boundaryField
+{
+    heatedWall
+    {
+        // 气体视作憎壁：接触角接近 180°
+        type    constantAlphaContactAngle;
+        theta0  170;
+        limit   gradient;
+        value   uniform 0;
+    }
+    
+    topWall
+    {
+        // 气体视作憎壁：接触角接近 180°
+        type    constantAlphaContactAngle;
+        theta0  170;
+        limit   gradient;
+        value   uniform 0;
+    }
+
+    bottomWall
+    {
+        type        inletOutlet;
+        inletValue  uniform 1;
+        value       uniform 1;
+    }
+
+    meltInlet
+    {
+        type        inletOutlet;
+        inletValue  uniform 0;
+        value       uniform 0;
+    }
+
+    gasOutlet
+    {
+        type        inletOutlet;
+        inletValue  uniform 1;    // 回流全氮气
+        value       uniform 1;
+    }
+    
+}
+
+
+// ************************************************************************* //
+

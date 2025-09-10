@@ -1,0 +1,41 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  5                                     |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+/*--------------------------------*- C++ -*----------------------------------*\
+| U                                                                         |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    // 无滑移更简洁地写成 noSlip（等价于 fixedValue (0 0 0)）
+    heatedWall  { type noSlip; }
+    topWall     { type noSlip; }
+    bottomWall  { type pressureInletOutletVelocity; value uniform (0 0 0); }
+
+    // 薄膜入口：y 轴向上，向下为负，0.6 m/s
+    meltInlet   { type fixedValue; value uniform (0 -0.6 0); }
+
+    // 顶部开口：压力控制的出入口速度，和 p_rgh 边界一致性最好
+    gasOutlet
+    {
+        type pressureInletOutletVelocity; value uniform (0 0 0);
+    }
+    
+}
+
+
+// ************************************************************************* //
